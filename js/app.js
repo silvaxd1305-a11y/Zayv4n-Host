@@ -1,5 +1,7 @@
 "use strict";
 
+import { normalizeLevel, parseTextLine } from "./modules/log-parser.js";
+
 const logsElement = document.getElementById("logs");
 const fileInput = document.getElementById("logFile");
 const filterInput = document.getElementById("logFilter");
@@ -7,15 +9,6 @@ const countElement = document.getElementById("logCount");
 const sourceElement = document.getElementById("logSource");
 
 let entries = [];
-
-function normalizeLevel(value) {
-  const level = String(value || "INFO").toUpperCase();
-
-  if (level.includes("ERROR") || level.includes("FATAL")) return "ERROR";
-  if (level.includes("WARN")) return "WARN";
-
-  return "INFO";
-}
 
 function addEntry(level, message, timestamp, source) {
   entries.push({
@@ -26,28 +19,6 @@ function addEntry(level, message, timestamp, source) {
   });
 
   renderLogs();
-}
-
-function parseTextLine(line) {
-  const match = line.match(
-    /^\[?(\d{4}-\d{2}-\d{2}[ T][^\]]+)\]?\s*\[?(INFO|WARN|WARNING|ERROR|FATAL)\]?\s*[:\-]?\s*(.*)$/i
-  );
-
-  if (match) {
-    return {
-      timestamp: match[1],
-      level: match[2],
-      message: match[3]
-    };
-  }
-
-  const levelMatch = line.match(/\b(INFO|WARN|WARNING|ERROR|FATAL)\b/i);
-
-  return {
-    timestamp: new Date().toISOString(),
-    level: levelMatch ? levelMatch[1] : "INFO",
-    message: line
-  };
 }
 
 function importJSON(data) {
