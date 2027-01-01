@@ -1,0 +1,142 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080609;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: #ff174f;
+  filter: blur(180px);
+  opacity: .15;
+  top: -220px;
+  right: -150px;
+  pointer-events: none;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 25px 7%;
+  border-bottom: 1px solid #32101e;
+}
+
+.logo {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ff285e;
+  color: white;
+  font-size: 25px;
+  font-weight: 900;
+  transform: skew(-8deg);
+  box-shadow: 0 0 20px #ff174f55;
+}
+
+.logo span, .hero h2 span { color: #ff386b; }
+
+header h1 {
+  font-size: 17px;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+header p {
+  color: #a77c8b;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.version {
+  margin-left: auto;
+  color: #ff668c;
+  font-size: 12px;
+}
+
+main {
+  width: min(850px, 88%);
+  margin: 70px auto;
+  position: relative;
+}
+
+.tag {
+  color: #ff547d;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.hero h2 {
+  font-size: clamp(36px, 7vw, 65px);
+  line-height: 1.08;
+  margin: 20px 0;
+  letter-spacing: -2px;
+}
+
+.description { color: #a99ba1; font-size: 15px; }
+
+.panel {
+  margin-top: 55px;
+  padding: 25px;
+  background: #110c11;
+  border: 1px solid #462033;
+  border-radius: 12px;
+  box-shadow: 0 0 35px #ff174f12;
+}
+
+.panel-title {
+  color: #ff668c;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+.status {
+  color: #ff7898;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #ff285e;
+  border-radius: 50%;
+  margin-right: 8px;
+  box-shadow: 0 0 12px #ff285e;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid #291722;
+  font-size: 12px;
+}
+
+.info span { color: #927d87; }
+.info strong { color: #f5dce5; }
+
+footer {
+  margin-top: 55px;
+  text-align: center;
+  color: #ff547d;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+footer small {
+  display: block;
+  margin-top: 10px;
+  color: #75636c;
+  letter-spacing: 0;
+}
