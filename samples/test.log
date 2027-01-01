@@ -1,0 +1,4 @@
+[2027-01-01 03:00:00] [INFO] Diagnostic session started
+[2027-01-01 03:00:01] [WARN] Example warning
+[2027-01-01 03:00:02] [ERROR] Example error
+[2027-01-01 03:00:03] [INFO] Diagnostic session completed
