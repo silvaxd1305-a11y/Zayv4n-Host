@@ -1,6 +1,9 @@
 "use strict";
 
+import { initIntegrationStatus } from "./modules/integration-status.js";
+
 import { normalizeLevel, parseTextLine } from "./modules/log-parser.js";
+import { renderLogs } from "./modules/log-viewer.js";
 
 const logsElement = document.getElementById("logs");
 const fileInput = document.getElementById("logFile");
@@ -18,7 +21,7 @@ function addEntry(level, message, timestamp, source) {
     source: source || "LOCAL"
   });
 
-  renderLogs();
+  renderLogs(entries, filterInput, logsElement, countElement);
 }
 
 function importJSON(data) {
@@ -85,45 +88,6 @@ function importText(text) {
   return imported;
 }
 
-function renderLogs() {
-  const filter = filterInput.value;
-
-  const visible = entries.filter(entry =>
-    filter === "ALL" || entry.level === filter
-  );
-
-  logsElement.replaceChildren();
-
-  if (visible.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "log-empty";
-    empty.textContent = "No matching log events.";
-    logsElement.appendChild(empty);
-  }
-
-  for (const entry of visible) {
-    const line = document.createElement("div");
-    line.className = "log-line";
-
-    const time = document.createElement("span");
-    time.className = "log-time";
-    time.textContent = `[${entry.timestamp}] `;
-
-    const level = document.createElement("span");
-    level.className = `log-${entry.level.toLowerCase()}`;
-    level.textContent = `[${entry.level}] `;
-
-    const message = document.createElement("span");
-    message.textContent = entry.message;
-
-    line.append(time, level, message);
-    logsElement.appendChild(line);
-  }
-
-  countElement.textContent = `${entries.length} EVENTS`;
-  logsElement.scrollTop = logsElement.scrollHeight;
-}
-
 document.getElementById("importLogs").addEventListener("click", () => {
   fileInput.click();
 });
@@ -150,7 +114,7 @@ fileInput.addEventListener("change", async () => {
   }
 
   fileInput.value = "";
-  renderLogs();
+  renderLogs(entries, filterInput, logsElement, countElement);
 });
 
 filterInput.addEventListener("change", renderLogs);
@@ -188,8 +152,10 @@ document.getElementById("exportLogs").addEventListener("click", () => {
 document.getElementById("clearLogs").addEventListener("click", () => {
   entries = [];
   sourceElement.textContent = "WAITING FOR FILE";
-  renderLogs();
+  renderLogs(entries, filterInput, logsElement, countElement);
 });
 
-renderLogs();
+renderLogs(entries, filterInput, logsElement, countElement);
 console.info("Zayv4n Host log viewer initialized.");
+
+initIntegrationStatus();

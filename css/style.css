@@ -248,3 +248,22 @@ footer small {
     flex: 1;
   }
 }
+
+.integration-panel {
+  margin-bottom: 18px;
+}
+
+#integrationStatus {
+  color: #e8b45b;
+  font-size: 12px;
+}
+
+#integrationStatus[data-state="online"] {
+  color: #65d995;
+}
+
+#integrationDetails {
+  color: #aaa;
+  font-size: 13px;
+  padding: 12px;
+}
