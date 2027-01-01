@@ -140,3 +140,60 @@ footer small {
   color: #75636c;
   letter-spacing: 0;
 }
+
+.console {
+  margin-top: 28px;
+  padding: 18px;
+  background: rgba(10, 7, 12, .96);
+  border: 1px solid rgba(255, 40, 94, .35);
+  border-radius: 12px;
+  box-shadow: 0 0 24px rgba(255, 23, 79, .08);
+}
+
+.console-header, .console-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.console-header {
+  color: #ff386b;
+  font-weight: bold;
+}
+
+.live { color: #e8b45b; }
+
+.logs {
+  height: 210px;
+  overflow-y: auto;
+  margin: 15px 0;
+  padding: 12px;
+  background: #030305;
+  border-radius: 7px;
+  font: 12px/1.8 monospace;
+  overflow-wrap: anywhere;
+}
+
+.log-line { color: #aaa; }
+.log-time { color: #777; }
+.log-info { color: #65d995; }
+.log-warn { color: #e8b45b; }
+.log-error { color: #ff668c; }
+
+.console-footer {
+  color: #888;
+  font-size: 9px;
+}
+
+.console-footer button {
+  background: transparent;
+  border: 1px solid #ff285e;
+  color: #ff668c;
+  padding: 7px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+}
