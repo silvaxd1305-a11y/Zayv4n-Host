@@ -38,6 +38,21 @@
       <span>EXECUTION CONSOLE</span>
       <span class="live">● LOCAL LOGS</span>
     </div>
+    <div class="log-tools">
+      <input id="logFile" type="file" accept=".log,.txt,.json,text/plain,application/json" hidden>
+      <button id="importLogs">IMPORT LOG FILE</button>
+      <select id="logFilter" aria-label="Filter logs">
+        <option value="ALL">ALL LEVELS</option>
+        <option value="INFO">INFO</option>
+        <option value="WARN">WARN</option>
+        <option value="ERROR">ERROR</option>
+      </select>
+      <button id="exportLogs">EXPORT</button>
+    </div>
+    <div class="log-stats">
+      <span id="logCount">0 EVENTS</span>
+      <span id="logSource">WAITING FOR FILE</span>
+    </div>
     <div id="logs" class="logs" aria-live="polite"></div>
     <div class="console-footer">
       <span>HOST ENGINE: NOT CONNECTED</span>

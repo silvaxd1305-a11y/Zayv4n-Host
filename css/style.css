@@ -197,3 +197,54 @@ footer small {
   border-radius: 5px;
   font-size: 10px;
 }
+
+.log-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.log-tools button,
+.log-tools select {
+  background: #160d14;
+  color: #ff7898;
+  border: 1px solid #713047;
+  border-radius: 5px;
+  padding: 9px 10px;
+  font-size: 10px;
+  min-height: 36px;
+}
+
+.log-tools button:active {
+  background: #462033;
+}
+
+.log-stats {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  color: #8d7b84;
+  font: 10px monospace;
+}
+
+.log-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid #171219;
+  padding: 2px 0;
+}
+
+.log-empty {
+  color: #777;
+  font-style: italic;
+}
+
+@media (max-width: 480px) {
+  .log-tools button,
+  .log-tools select {
+    flex: 1;
+  }
+}
